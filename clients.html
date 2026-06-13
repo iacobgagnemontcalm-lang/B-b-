@@ -15,58 +15,74 @@
   position: relative;
   overflow: hidden;
   background: #000;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35);
 }
 
+/* Ken Burns: slow continuous zoom + drift */
 .photo-wrapper img {
   width: 100%;
   display: block;
-  transform: scale(1.06);
   transform-origin: center center;
-  animation: zoomEntree 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: kenBurns 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes zoomEntree {
-  from { transform: scale(1.12); opacity: 0.7; }
-  to   { transform: scale(1.0);  opacity: 1; }
+@keyframes kenBurns {
+  0%   { transform: scale(1.0)  translateX(0px)   translateY(0px); }
+  33%  { transform: scale(1.06) translateX(-8px)  translateY(-4px); }
+  66%  { transform: scale(1.04) translateX(6px)   translateY(-6px); }
+  100% { transform: scale(1.08) translateX(-4px)  translateY(4px); }
 }
 
+/* Dark vignette */
 .photo-voile {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(0,0,0,0.18) 0%,
-    rgba(0,0,0,0) 50%,
-    rgba(0,0,0,0.28) 100%
-  );
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
   pointer-events: none;
 }
 
+/* Light sweep that crosses the image repeatedly */
 .photo-reflet {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    120deg,
-    rgba(255,255,255,0.06) 0%,
-    rgba(255,255,255,0) 40%,
-    rgba(255,255,255,0.03) 100%
-  );
+  overflow: hidden;
   pointer-events: none;
-  animation: refletGlisse 4s ease-in-out infinite alternate;
 }
 
-@keyframes refletGlisse {
-  from { opacity: 0.5; transform: translateX(-6px); }
-  to   { opacity: 1;   transform: translateX(6px); }
+.photo-reflet::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  width: 40%;
+  height: 300%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255,255,255,0.13) 45%,
+    rgba(255,255,255,0.22) 50%,
+    rgba(255,255,255,0.13) 55%,
+    transparent 100%
+  );
+  animation: lumiereSweep 6s ease-in-out infinite;
 }
 
+@keyframes lumiereSweep {
+  0%   { left: -60%; opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { left: 130%; opacity: 1; }
+  61%  { opacity: 0; }
+  100% { left: 130%; opacity: 0; }
+}
+
+/* Bottom gradient fade */
 .photo-wrapper::after {
   content: '';
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  height: 120px;
-  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+  height: 150px;
+  background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
   pointer-events: none;
 }
 </style>
