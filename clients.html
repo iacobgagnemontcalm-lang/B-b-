@@ -6,6 +6,70 @@
 <title>CLIENTS — Productions Stéphane Brisson</title>
 <meta name="description" content="Clients de Productions Stéphane Brisson : CTV, Discovery Channel Canada, CNN International Productions, TSN Bell Media, Sportsnet, Thomson Reuters et plus.">
 <link rel="stylesheet" href="style.css">
+<style>
+.photo-cinematic {
+  position: relative;
+}
+
+.photo-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.photo-wrapper img {
+  width: 100%;
+  display: block;
+  transform: scale(1.06);
+  transform-origin: center center;
+  animation: zoomEntree 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  will-change: transform;
+}
+
+@keyframes zoomEntree {
+  from { transform: scale(1.12); opacity: 0.7; }
+  to   { transform: scale(1.0);  opacity: 1; }
+}
+
+.photo-voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0,0,0,0.18) 0%,
+    rgba(0,0,0,0) 50%,
+    rgba(0,0,0,0.28) 100%
+  );
+  pointer-events: none;
+}
+
+.photo-reflet {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0) 40%,
+    rgba(255,255,255,0.03) 100%
+  );
+  pointer-events: none;
+  animation: refletGlisse 4s ease-in-out infinite alternate;
+}
+
+@keyframes refletGlisse {
+  from { opacity: 0.5; transform: translateX(-6px); }
+  to   { opacity: 1;   transform: translateX(6px); }
+}
+
+.photo-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
+  pointer-events: none;
+}
+</style>
 </head>
 <body>
 
@@ -59,13 +123,38 @@
       </ul>
       <p class="note-agence">* Membre de l'agence Crews Control (États-Unis)</p>
     </div>
-    <div>
-      <img loading="lazy" src="https://static.wixstatic.com/media/b65e48_d805c4da923d4f8585b8ab75c4c2aa33~mv2.jpg/v1/fill/w_843,h_1267,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b65e48_d805c4da923d4f8585b8ab75c4c2aa33~mv2.jpg" alt="Stéphane Brisson en tournage">
+    <div class="photo-cinematic">
+      <div class="photo-wrapper">
+        <img loading="lazy" src="https://static.wixstatic.com/media/b65e48_d805c4da923d4f8585b8ab75c4c2aa33~mv2.jpg/v1/fill/w_843,h_1267,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b65e48_d805c4da923d4f8585b8ab75c4c2aa33~mv2.jpg" alt="Stéphane Brisson en tournage" id="clients-photo">
+        <div class="photo-voile"></div>
+        <div class="photo-reflet"></div>
+      </div>
     </div>
   </div>
 </main>
 
 <div class="bande"><p>TV · Web · Médias sociaux · Organismes · Entreprises · Marques</p></div>
 
+<script>
+(function(){
+  var img = document.getElementById('clients-photo');
+  if(!img) return;
+  var ticking = false;
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(function(){
+        var rect = img.closest('.photo-wrapper').getBoundingClientRect();
+        var viewH = window.innerHeight;
+        var center = rect.top + rect.height / 2 - viewH / 2;
+        var shift = center * 0.06;
+        img.style.transform = 'scale(1.0) translateY(' + shift + 'px)';
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+})();
+</script>
 </body>
 </html>
